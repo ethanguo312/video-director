@@ -52,8 +52,13 @@ def main():
     folders = [folder for root in roots for folder in (root, root / "magpie-skills/.skills")]
     optional = ("lemo-opuscar", "video-shotcraft", "remotion-best-practices",
                 "hybrid-keynote-video", "zh-keynote-voiceover", "jianying-create")
-    skills = {name: any((folder / name / "SKILL.md").is_file() for folder in folders)
-              for name in optional}
+    skill_paths = {}
+    for name in optional:
+        found = next((str(folder / name / "SKILL.md") for folder in folders
+                      if (folder / name / "SKILL.md").is_file()), None)
+        if found:
+            skill_paths[name] = found
+    skills = {name: name in skill_paths for name in optional}
     tools = {name: bool(shutil.which(name)) for name in ("ffprobe", "ffmpeg", "node", "npm", "swift")}
     tools["remotion"] = (args.project / "node_modules/remotion/package.json").is_file()
     tools["hyperframes"] = bool(shutil.which("hyperframes")) or (
@@ -80,7 +85,8 @@ def main():
     index = search(source_root(), "tools", "", 0)
     summary = {key: index[key] for key in ("snapshot_date", "tested", "benchmarks", "security_summary")
                if key in index}
-    print(json.dumps({"tools": tools, "skills": skills, "catalog": catalog["counts"] | index["counts"],
+    print(json.dumps({"tools": tools, "skills": skills, "skill_paths": skill_paths,
+                      "catalog": catalog["counts"] | index["counts"],
                       "catalog_errors": catalog["errors"] | index["errors"],
                       "tool_catalog": summary}, ensure_ascii=False, indent=2))
 
