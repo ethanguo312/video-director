@@ -14,9 +14,9 @@
 
 | 技能目录 | 定位 | 核心内容 |
 |---|---|---|
-| [`skills/product-video`](skills/product-video/SKILL.md) | **统一总控导演入口** | 路由调度、参考片拉片、词锚点时间轴与 `--lint-plan`、Remotion 分段缓存、自动硬质检、离线画框审片台、留存复盘与本机自学习 |
-| [`skills/hybrid-keynote-video`](skills/hybrid-keynote-video/SKILL.md) | **实拍 + AI 2K 混剪工作流** | 三镜暗调和谐混搭方法论、AI 穿帮排雷红线、动态跳角水印精确测算脚本（`inspect_watermarks.py`）、2×2 四宫格同屏对比脚本（`make_quad_compare.py`）、深浅分治字幕与 Remotion 真 2K 导出配方 |
-| [`skills/zh-keynote-voiceover`](skills/zh-keynote-voiceover/SKILL.md) | **中文发布会配音与混音** | 零 API Key `edge-tts` 分句动态语速与 `WordBoundary` 精准裁切（`synthesize_keynote_voice.py`）、7 类弹性交互微音效（`generate_keynote_sfx.py`）、104 BPM 自动侧链闪避 BGM（`generate_ducked_bgm.py`）与 Remotion/JSON 字幕清单 |
+| [`skills/product-video`](skills/product-video/SKILL.md) | **统一总控导演入口** | 路由调度、参考片拉片、AI 镜头可控生成与三分离审片（`ai-directing.md`）、词锚点时间轴与 `--lint-plan`、Remotion 分段缓存、自动硬质检、离线画框审片台、留存复盘与本机自学习 |
+| [`skills/hybrid-keynote-video`](skills/hybrid-keynote-video/SKILL.md) | **实拍 + AI 2K 混剪工作流** | 三镜暗调和谐混搭方法论、I2V 底图排雷与 6 条视觉红线（含越轴/反机械感）、L-cut/J-cut 跨切点、动态跳角水印精确测算脚本（`inspect_watermarks.py`）、2×2 四宫格同屏对比脚本（`make_quad_compare.py`）、深浅分治字幕与 Remotion 真 2K 导出配方 |
+| [`skills/zh-keynote-voiceover`](skills/zh-keynote-voiceover/SKILL.md) | **中文发布会配音与混音** | 零 API Key `edge-tts` 分句动态语速、中文多音字/断词预检（`--lint-only` / `--strict-pronunciation`）与 `WordBoundary` 精准裁切（`synthesize_keynote_voice.py`）、7 类弹性交互微音效（`generate_keynote_sfx.py`）、104 BPM 自动侧链闪避 BGM（`generate_ducked_bgm.py`）与 Remotion/JSON 字幕清单 |
 
 ## 直接描述想要的结果
 
