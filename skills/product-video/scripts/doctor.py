@@ -44,14 +44,18 @@ def main():
     args = parser.parse_args()
     if not args.project.is_dir():
         parser.error("项目目录不存在")
-    roots = [*args.skills_dir, Path(__file__).parent.parent.parent,
+    roots = [*args.skills_dir,
+             args.project / ".agents/skills",
+             args.project / ".claude/skills",
+             Path(__file__).parent.parent.parent,
              Path.home() / ".config/magpie/library/skills",
              Path.home() / ".agents/skills",
              Path.home() / ".claude/skills",
              Path.home() / ".codex/skills"]
     folders = [folder for root in roots for folder in (root, root / "magpie-skills/.skills")]
     optional = ("lemo-opuscar", "video-shotcraft", "remotion-best-practices",
-                "hybrid-keynote-video", "zh-keynote-voiceover", "jianying-create")
+                "hybrid-keynote-video", "zh-keynote-voiceover",
+                "screen-workflow-review", "jianying-create")
     skill_paths = {}
     for name in optional:
         found = next((str(folder / name / "SKILL.md") for folder in folders
@@ -59,7 +63,7 @@ def main():
         if found:
             skill_paths[name] = found
     skills = {name: name in skill_paths for name in optional}
-    tools = {name: bool(shutil.which(name)) for name in ("ffprobe", "ffmpeg", "node", "npm", "swift")}
+    tools = {name: bool(shutil.which(name)) for name in ("ffprobe", "ffmpeg", "git", "node", "npm", "swift")}
     tools["remotion"] = (args.project / "node_modules/remotion/package.json").is_file()
     tools["hyperframes"] = bool(shutil.which("hyperframes")) or (
         args.project / "node_modules/hyperframes/package.json").is_file()
