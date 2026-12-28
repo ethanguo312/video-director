@@ -102,7 +102,8 @@ python3 skills/product-video/scripts/fetch_optional.py --preset recommended
 |---|---|---|---|---|
 | `hybrid-keynote-video` | AI + 实拍 2K 混剪、跳角水印测算、四宫格对比 | 作者开源（MIT） | 同仓自带 / 支持自动拉取 | 本仓库 [`skills/hybrid-keynote-video`](skills/hybrid-keynote-video/SKILL.md) |
 | `zh-keynote-voiceover` | 中文发布会配音、7 类弹性微音效、自动闪避 BGM | 作者开源（MIT） | 同仓自带 / 支持自动拉取 | 本仓库 [`skills/zh-keynote-voiceover`](skills/zh-keynote-voiceover/SKILL.md)（默认 `edge-tts` 会将待朗读文本发往在线语音服务，保密文本请改离线 TTS） |
-| `video-shotcraft` | 网页/产品录屏镜头卡、Ink Press 模板与音效 | 第三方开源 | **支持按需自动拉取** | [Vincentwei1021/video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) |
+| `video-shotcraft` | 网页/产品录屏宣传片、Ink Press 模板与音效（与 `video-talkcraft` 互斥） | 第三方开源 | **支持按需自动拉取** | [Vincentwei1021/video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) |
+| `video-talkcraft` | 旁白/口播驱动的解说与竖屏跟练教程（字级同步 + 108 套动效卡；与 `video-shotcraft` 互斥） | **非商用开源**（PolyForm Noncommercial 1.0.0） | **支持按需单独拉取**（不进默认 preset） | [Vincentwei1021/video-talkcraft](https://github.com/Vincentwei1021/video-talkcraft)（商业用途须先获上游作者授权，默认走本仓 MIT 管线） |
 | `lemo-opuscar` | 多画风代码短片引导技能（99 套画风） | 第三方开源 | **支持按需自动拉取** | [lemomo-ai/lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) |
 | `remotion-best-practices` | Remotion 官方编码与渲染最佳实践 | 第三方开源 | **支持按需自动拉取** | [remotion-dev/skills](https://github.com/remotion-dev/skills) |
 | `screen-workflow-review` | 离线录屏操作步骤与耗时复核 | 作者开源（MIT） | **支持按需自动拉取** | [ethanguo312/workflow-replay-skills](https://github.com/ethanguo312/workflow-replay-skills) |

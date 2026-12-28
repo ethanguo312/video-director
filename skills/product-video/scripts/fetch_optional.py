@@ -60,7 +60,28 @@ SKILLS = {
         ],
         "license": "Upstream Open Source (see repo LICENSE)",
         "bundled": False,
-        "summary": "网页/产品录屏镜头卡、Ink Press 模板与音效检索",
+        "summary": "网页/产品录屏宣传片、Ink Press 模板、单镜头卡与音效检索（与 video-talkcraft 互斥）",
+    },
+    "video-talkcraft": {
+        "repo": "Vincentwei1021/video-talkcraft",
+        "subpath": ".",
+        "sparse": [
+            "/SKILL.md",
+            "/LICENSE",
+            "/THIRD_PARTY_NOTICES.md",
+            "/README.md",
+            "/package.json",
+            "/references/**",
+            "/scripts/**",
+            "/template/**",
+            "/runtime/**",
+            "/workbench/**",
+            "/assets/**",
+        ],
+        "license": "PolyForm Noncommercial 1.0.0 (非商用免费，商业用途须经上游作者授权)",
+        "bundled": False,
+        "in_recommended": False,
+        "summary": "口播/旁白驱动的解说与竖屏跟练教程（字级同步 + 108 套动效卡 + 反 PPT 运镜；按需单独拉取，与 video-shotcraft 互斥）",
     },
     "lemo-opuscar": {
         "repo": "lemomo-ai/lemo-opuscar",
@@ -410,10 +431,10 @@ def main() -> int:
     skill_targets = expand_targets(args.skill, SKILLS)
     catalog_targets = expand_targets(args.catalog, CATALOGS)
     if args.preset == "recommended":
-        skill_targets = list(SKILLS.keys())
+        skill_targets = [k for k, v in SKILLS.items() if v.get("in_recommended", True)]
         catalog_targets = list(CATALOGS.keys())
     elif args.preset == "skills":
-        skill_targets = list(SKILLS.keys())
+        skill_targets = [k for k, v in SKILLS.items() if v.get("in_recommended", True)]
     elif args.preset == "catalog":
         catalog_targets = list(CATALOGS.keys())
 

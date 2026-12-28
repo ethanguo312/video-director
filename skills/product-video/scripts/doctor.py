@@ -53,7 +53,7 @@ def main():
              Path.home() / ".claude/skills",
              Path.home() / ".codex/skills"]
     folders = [folder for root in roots for folder in (root, root / "magpie-skills/.skills")]
-    optional = ("lemo-opuscar", "video-shotcraft", "remotion-best-practices",
+    optional = ("lemo-opuscar", "video-shotcraft", "video-talkcraft", "remotion-best-practices",
                 "hybrid-keynote-video", "zh-keynote-voiceover",
                 "screen-workflow-review", "jianying-create")
     skill_paths = {}
